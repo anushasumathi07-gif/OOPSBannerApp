@@ -1,161 +1,47 @@
-/**
- * OOPSBannerApp UC7 – Store Character Pattern in a Class
- *
- * Demonstrates encapsulation of character-to-pattern mapping
- * using an inner static class and utility methods.
- */
+import java.util.HashMap;
 public class OOPSBannerApp {
-
-    /**
-     * CharacterPatternMap – Inner static class for storing character-to-pattern mappings.
-     * Encapsulates a single character and its corresponding 7-line ASCII art pattern.
-     */
-    static class CharacterPatternMap {
-
-        private final Character character;
-        private final String[] pattern;
-
-        /**
-         * Constructor to initialize character and pattern.
-         *
-         * @param character the character to be mapped
-         * @param pattern   the ASCII art pattern (7 lines)
-         */
-        public CharacterPatternMap(Character character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        /**
-         * @return the mapped character
-         */
-        public Character getCharacter() {
-            return character;
-        }
-
-        /**
-         * @return the ASCII art pattern
-         */
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    /**
-     * Creates and initializes CharacterPatternMap array.
-     *
-     * @return array of predefined character pattern mappings
-     */
-    public static CharacterPatternMap[] createCharacterPatternMaps() {
-
-        String[] oPattern = {
+    public static HashMap<Character, String[]> createCharacterMap() {
+        HashMap<Character, String[]> charMap = new HashMap<>();
+        charMap.put('O', new String[]{
                 " ***** ",
                 "*     *",
                 "*     *",
                 "*     *",
-                "*     *",
-                "*     *",
                 " ***** "
-        };
-
-        String[] pPattern = {
+        });
+                charMap.put('P', new String[]{
                 "****** ",
                 "*     *",
-                "*     *",
                 "****** ",
-                "*      ",
                 "*      ",
                 "*      "
-        };
-
-        String[] sPattern = {
+        });
+        charMap.put('S', new String[]{
                 " ***** ",
                 "*      ",
-                "*      ",
                 " ***** ",
-                "      *",
                 "      *",
                 " ***** "
-        };
-
-        String[] spacePattern = {
-                "   ",
-                "   ",
-                "   ",
-                "   ",
-                "   ",
-                "   ",
-                "   "
-        };
-
-        return new CharacterPatternMap[]{
-                new CharacterPatternMap('O', oPattern),
-                new CharacterPatternMap('P', pPattern),
-                new CharacterPatternMap('S', sPattern),
-                new CharacterPatternMap(' ', spacePattern)
-        };
+        });
+        return charMap;
     }
-
-    /**
-     * Retrieves pattern for a given character.
-     *
-     * @param ch       character to search
-     * @param charMaps array of mappings
-     * @return matching pattern or space pattern if not found
-     */
-    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] charMaps) {
-
-        for (CharacterPatternMap map : charMaps) {
-            if (map.getCharacter() == Character.toUpperCase(ch)) {
-                return map.getPattern();
+    public static void displayBanner(String message,
+                                     HashMap<Character, String[]> charMap) {
+        int patternHeight = charMap.get('O').length;
+        for (int line = 0; line < patternHeight; line++) {
+            StringBuilder sb = new StringBuilder();
+            for (char ch : message.toCharArray()) {
+                String[] pattern = charMap.get(ch);
+                if (pattern != null) {
+                    sb.append(pattern[line]).append("  ");
+                }
             }
-        }
-
-        // fallback to space pattern
-        for (CharacterPatternMap map : charMaps) {
-            if (map.getCharacter() == ' ') {
-                return map.getPattern();
-            }
-        }
-
-        return new String[7]; // safety fallback
-    }
-
-    /**
-     * Prints a message as an ASCII banner.
-     *
-     * @param message  message to display
-     * @param charMaps available character mappings
-     */
-    public static void printMessage(String message, CharacterPatternMap[] charMaps) {
-
-        final int HEIGHT = 7;
-
-        for (int row = 0; row < HEIGHT; row++) {
-
-            StringBuilder lineBuilder = new StringBuilder();
-
-            for (int i = 0; i < message.length(); i++) {
-                String[] pattern = getCharacterPattern(message.charAt(i), charMaps);
-                lineBuilder.append(pattern[row]).append("  ");
-            }
-
-            System.out.println(lineBuilder);
+            System.out.println(sb.toString());
         }
     }
-
-    /**
-     * Main method – Entry point
-     */
     public static void main(String[] args) {
-
-        // Create pattern mappings
-        CharacterPatternMap[] charMaps = createCharacterPatternMaps();
-
-        // Message to display
+        HashMap<Character, String[]> charMap = createCharacterMap();
         String message = "OOPS";
-
-        // Print banner
-        printMessage(message, charMaps);
+        displayBanner(message, charMap);
     }
 }
